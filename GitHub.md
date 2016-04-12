@@ -8,7 +8,7 @@ var oauth2: OAuth2CodeGrant = OAuth2CodeGrant(settings: [
     "authorize_uri": "https://github.com/login/oauth/authorize",
     "token_uri": "https://github.com/login/oauth/access_token",
     "scope": "user repo:status",
-    "redirect_uris": ["oauthapp://oauth/callback"],   // register this scheme in Info.plist
+    "redirect_uris": ["oauthapp://oauth/callback"],   // register scheme in Info.plist
     "secret_in_body": true,
 ])
 ```
