@@ -5,8 +5,20 @@ authorize()
   tryToObtainAccessTokenIfNeeded()
     hasUnexpiredAccessToken()
       YES: didAuthorize() ✅
-      NO:  doRefreshToken()
-        DID-REFRESH: didAuthorize() ✅
+      
+      NO ACCESS TOKEN:
+      doRefreshToken()
+        tokenRequestForTokenRefresh()
+        performRequest()
+          parseRefreshTokenResponseData()
+            parseJSON()
+            parseRefreshTokenResponse()
+              assureNoErrorInResponse()
+              assureCorrectBearerType()
+              assureRefreshTokenParamsAreValid()
+              normalizeRefreshTokenResponseKeys()
+              clientConfig.updateFromResponse()
+            DID-REFRESH: didAuthorize() ✅
   
   registerClientIfNeeded()
     NEEDED: onBeforeDynamicClientRegistration()
@@ -29,6 +41,11 @@ authorize()
     CALLBACK IMPLICIT GRANT:
     handleRedirectURL()
       parseAccessTokenResponse()
+        assureNoErrorInResponse()
+        assureCorrectBearerType()
+        assureAccessTokenParamsAreValid()
+        normalizeAccessTokenResponseKeys()
+        clientConfig.updateFromResponse()
       SUCCESS: didAuthorize() ✅
       FAILED:  didFail() 🚫
     
@@ -39,6 +56,13 @@ authorize()
           tokenRequestWithCode()
           performRequest()
             parseAccessTokenResponseData()
+              parseJSON()
+              parseAccessTokenResponse()
+                assureNoErrorInResponse()
+                assureCorrectBearerType()
+                assureAccessTokenParamsAreValid()
+                normalizeAccessTokenResponseKeys()
+                clientConfig.updateFromResponse()
               SUCCESS: didAuthorize() ✅
               FAILED:  didFail() 🚫
             FAILED: didFail() 🚫
