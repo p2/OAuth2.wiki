@@ -1,4 +1,4 @@
-[Alamofire](https://github.com/Alamofire/Alamofire) v4 sports a new `RequestRetrier` protocol that works perfect with OAuth2 v3.
+[Alamofire](https://github.com/Alamofire/Alamofire) v4 sports a new `RequestRetrier` protocol that works perfectly with OAuth2 v3.
 If you're stuck with an older Alamofire version you [may try the old way](Alamofire-3) of doing things.
 
 See below for the `OAuth2RequestRetrier` class that you can drop into your project.
