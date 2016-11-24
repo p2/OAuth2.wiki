@@ -1,0 +1,1 @@
+Requires the secret in the body and an additional `resource` parameter. Use the [OAuth2CodeGrantAzure](https://github.com/p2/OAuth2/blob/develop/Sources/Flows/OAuth2CodeGrantAzure.swift) class.
