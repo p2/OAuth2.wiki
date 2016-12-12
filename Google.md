@@ -1,6 +1,6 @@
-When [creating a Google client](https://console.developers.google.com/apis/credentials), you can either choose to create a client ID for _iOS_ or for _Other_.
+When [creating a Google client](https://console.developers.google.com/apis/credentials), you must choose to create a **client ID for _iOS_**.
 
-Select **iOS** to receive a client-id with the form `9876-zyxwvu.apps.googleusercontent.com`, then use an `OAuth2CodeGrant` with no client-secret and a redirect-uri in the form of `com.googleusercontent.apps.9876-zyxwvu:/oauth`.
+You will receive a client-id with the form `9876-zyxwvu.apps.googleusercontent.com`, then use an `OAuth2CodeGrant` with no client-secret and a redirect-uri in the form of `com.googleusercontent.apps.9876-zyxwvu:/oauth`.
 The Google API console will show the client id and redirect uri.
 Don't forget to register it as an URL scheme in your app's `Info.plist`!
 
@@ -14,11 +14,8 @@ var oauth2 = OAuth2CodeGrant(settings: [
 ])
 ```
 
-If you need/want to use an **Other** client you can still authorize against Google with a `OAuth2CodeGrant`.
-The embedded web view will intercept the `http://localhost` as well as the `urn:ietf:wg:oauth:2.0:oob` (with or without `:auto`) callbacks, however this won't work with the browser nor with iOS' Safari view controller.
-So you'll need to configure like this:
+---
 
-```swift
-oauth2.authConfig.authorizeEmbedded = true
-oauth2.authConfig.ui.useSafariView = false
-```
+### “Other” Client
+
+> Since v4, Google is no longer accepting an _Other_ client ID; it detects the web view user agent and returns a 400 error if you are using “Other” (thanks @stefanhp!).
