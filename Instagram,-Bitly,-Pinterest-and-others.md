@@ -23,7 +23,7 @@ let oauth2 = OAuth2CodeGrantNoTokenType(settings: [
     "redirect_uris": ["myapp://oauth/callback"],
     "keychain": false,
     "title": "InstagramViwer" 
-    ] as OAuth2JSON
+    ] as OAuth2JSON)
 ```
 
 ### Pinterest
