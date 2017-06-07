@@ -14,6 +14,13 @@ var oauth2 = OAuth2CodeGrant(settings: [
 ])
 ```
 
+When instantiating the `OAuth2DataLoader`, set `alsoIntercept403 = true` because Google returns status code 403 (instead of 401) for protected URLs such as https://www.googleapis.com/plus/v1/people/me
+
+```swift
+let loader = OAuth2DataLoader(oauth2: oauth2)
+loader.alsoIntercept403 = true
+```
+
 ---
 
 ### “Other” Client
