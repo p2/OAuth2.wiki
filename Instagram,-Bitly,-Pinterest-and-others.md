@@ -1,11 +1,12 @@
 Some sites don't return the required `token_type` parameter in their token response.
 You can tell if you're getting the error _“No token type received, will not use the token”_:
 
-- Instagram
 - Bitly
-- Pinterest
-- Medium
+- Instagram
 - [LinkedIn](https://github.com/p2/OAuth2/wiki/LinkedIn) does the same but needs even more special attention
+- Medium
+- Pinterest
+- Twitch
 
 There is a subclass for code grant flows that ignores the missing token type that you can use: [`OAuth2CodeGrantNoTokenType`](Sources/Base/OAuth2CodeGrantNoTokenType.swift).
 
