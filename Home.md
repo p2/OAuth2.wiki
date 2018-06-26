@@ -8,6 +8,7 @@ Also check out these:
 
 - [Azure](https://github.com/p2/OAuth2/wiki/Azure) (additional `resource` parameter)
 - [BitBucket](https://github.com/p2/OAuth2/wiki/BitBucket) (avoid session cookie)
+- [Dropbox](https://github.com/p2/OAuth2/wiki/Dropbox) (400 if no `Authorization` header)
 - [Facebook](https://github.com/p2/OAuth2/wiki/Facebook) (URL-query-style response, not JSON)
 - [GitHub](https://github.com/p2/OAuth2/wiki/GitHub) (client-id/secret in body)
 - [Google](https://github.com/p2/OAuth2/wiki/Google) 
