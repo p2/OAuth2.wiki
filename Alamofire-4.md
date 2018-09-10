@@ -2,7 +2,7 @@
 If you're stuck with an older Alamofire version you [may try the old way](Alamofire-3) of doing things.
 
 See below for the `OAuth2RequestRetrier` class that you can drop into your project.
-Set up your `OAuth2` instance as usual, without forgetting to implement [`handleRedirectURL()` (step 3)](https://github.com/p2/OAuth2/3-make-sure-you-intercept-the-callback).
+Set up your `OAuth2` instance as usual, without forgetting to implement [`handleRedirectURL()` (step 3)](https://github.com/p2/OAuth2#3-make-sure-you-intercept-the-callback).
 Then instantiate **one** `SessionManager` and set its `adapter` and `retrier`, like so:
 
 ```swift
