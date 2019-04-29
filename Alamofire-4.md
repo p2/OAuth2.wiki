@@ -40,6 +40,10 @@ class OAuth2RetryHandler: RequestRetrier, RequestAdapter {
             dataRequest.context = completion
             loader.enqueue(request: dataRequest)
             loader.attemptToAuthorize() { authParams, error in
+                guard error?.asOAuth2Error != .alreadyAuthorizing else {
+                    // Don't dequeue requests if we are waiting for other authorization request
+                    return
+                }
                 self.loader.dequeueAndApply() { req in
                     if let comp = req.context as? RequestRetryCompletion {
                         comp(nil != authParams, 0.0)
