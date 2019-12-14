@@ -17,7 +17,7 @@ sessionManager.request("https://api.github.com/user").validate().responseJSON { 
 }
 ```
 
-And here's `OAuth2RequestRetrier`; if you use CocoaPods, use `import p2_OAuth2` instead.
+And here's `OAuth2RetryHandler`; if you use CocoaPods, use `import p2_OAuth2` instead.
 
 ```swift
 import Foundation
