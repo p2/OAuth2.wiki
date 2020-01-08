@@ -11,7 +11,7 @@ let retrier = OAuth2RetryHandler(oauth2: <# your OAuth2 instance #>)
 sessionManager.adapter = retrier
 sessionManager.retrier = retrier
 self.alamofireManager = sessionManager   // you must hold on to this somewhere
-
+// Note that the `validate()` call here is important
 sessionManager.request("https://api.github.com/user").validate().responseJSON { response in
     debugPrint(response)
 }
