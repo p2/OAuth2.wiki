@@ -12,7 +12,7 @@ Also check out these:
 - [Facebook](https://github.com/p2/OAuth2/wiki/Facebook) (URL-query-style response, not JSON)
 - [GitHub](https://github.com/p2/OAuth2/wiki/GitHub) (client-id/secret in body)
 - [Google](https://github.com/p2/OAuth2/wiki/Google) 
-- [Facebook, Instagram, Bitly, Pinterest, Twitch, ...](https://github.com/p2/OAuth2/wiki/Instagram,-Bitly,-Pinterest-and-others) (no token type received)
+- [Facebook, Instagram, Bitly, Pinterest, Twitch, ...](https://github.com/p2/OAuth2/wiki/Facebook,-Instagram,-Bitly,-Pinterest-and-others) (no token type received)
 - [LinkedIn](https://github.com/p2/OAuth2/wiki/LinkedIn) (additional header)
 - [Reddit](https://github.com/p2/OAuth2/wiki/Reddit) (refresh token parameter)
 - [Uber](https://github.com/p2/OAuth2/wiki/Uber) (avoid cached responses)
