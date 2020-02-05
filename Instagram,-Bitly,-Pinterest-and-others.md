@@ -24,9 +24,11 @@ let oauth2 = OAuth2CodeGrantNoTokenType(settings: [
             "response_type": "token",
             "scope": "email",
             "secret_in_body": true,
-            "redirect_uris": ["fb\(<app_id>)://authorize/"]
+            "redirect_uris": ["fb\(<app_id>)://authorize/"] // The "/" at the end is mandatory
         ])
 ```
+
+Make sure to register your URL type with URL Schemes as `fb<app_id>`
 
 ### Instagram
 
