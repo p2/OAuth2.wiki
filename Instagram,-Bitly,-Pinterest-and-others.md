@@ -13,6 +13,21 @@ There is a subclass for code grant flows that ignores the missing token type tha
 
 For **Instagram**, **Pinterest** and **Medium** you also need to set `oauth2.authConfig.secretInBody = true` (or use `secret_in_body` in your settings dict) because it expects the client secret in the request body, not the _Authorization_ header.
 
+### Facebook
+
+```swift
+let oauth2 = OAuth2CodeGrantNoTokenType(settings: [
+            "client_id": "<app_id>",
+            "client_secret": "<app_secret>",
+            "authorize_uri": "https://graph.facebook.com/oauth/authorize",
+            "token_uri": "https://graph.facebook.com/oauth/access_token",
+            "response_type": "token",
+            "scope": "email",
+            "secret_in_body": true,
+            "redirect_uris": ["fb\(<app_id>)://authorize/"]
+        ])
+```
+
 ### Instagram
 
 ```swift
