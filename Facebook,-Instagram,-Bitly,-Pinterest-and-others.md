@@ -28,7 +28,7 @@ let oauth2 = OAuth2CodeGrantNoTokenType(settings: [
         ])
 ```
 
-Make sure to register your URL type with URL Schemes as `fb<app_id>`
+Make sure to register your URL type with URL Schemes as `fb<app_id>` and Bundle ID on [https://developers.facebook.com/](https://developers.facebook.com/) exactly the same (`fb<app_id>`)
 
 ### Instagram
 
