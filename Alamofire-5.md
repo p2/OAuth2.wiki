@@ -11,8 +11,6 @@ class OAuth2RetryHandler: RequestRetrier, RequestAdapter {
         loader = OAuth2DataLoader(oauth2: oauth2)
     }
     
-    public typealias RequestRetryCompletion = (_ shouldRetry: Bool, _ timeDelay: TimeInterval) -> Void
-    
     func retry(_ request: Request, for session: Session, dueTo error: Error, completion: @escaping (RetryResult) -> Void) {
        
         
@@ -23,8 +21,8 @@ class OAuth2RetryHandler: RequestRetrier, RequestAdapter {
             loader.enqueue(request: dataRequest)
             loader.attemptToAuthorize() { authParams, error in
                 self.loader.dequeueAndApply() { req in
-                    if let comp = req.context as? RequestRetryCompletion {
-                        comp(nil != authParams, 0.0)
+                    if let comp = req.context as? (RetryResult) -> Void {
+                        comp(nil != authParams ? .retry : .doNotRetry)
                     }
                 }
             }
