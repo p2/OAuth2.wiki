@@ -1,9 +1,22 @@
+[Alamofire](https://github.com/Alamofire/Alamofire) v5 supports a new `RequestInterceptor` protocol that works with OAuth2 v3.
+
+Setup Instructions:
+1) Create your `OAuth2` instance as usual.
+2) Make a AF.Session request using your adaptation of the following example below:
+
+```swift
+AF.request("https://api.github.com/user", interceptor: OAuth2RetryHandler(oauth2: oauth2), requestModifier: { $0.timeoutInterval = 5 }).validate().response() { response in
+        debugPrint(response)
+    }
+```
+3) Add the following `OAuth2RetryHandler` class to your Xcode project.
+
 ```swift
 import Foundation
 import OAuth2
 import Alamofire
 
-class OAuth2RetryHandler: RequestRetrier, RequestAdapter {
+class OAuth2RetryHandler: Alamofire.RequestInterceptor {
     
     let loader: OAuth2DataLoader
 
